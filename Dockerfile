@@ -22,16 +22,16 @@ RUN mkdir -p /run/sshd /root/.ssh && \
     echo "PubkeyAuthentication yes" >> /etc/ssh/sshd_config && \
     sed -i 's@session\s*required\s*pam_loginuid.so@session optional pam_loginuid.so@' /etc/pam.d/sshd
 
-ENV UV_PYTHON=3.13 \
+ENV UV_PYTHON=3.14 \
     UV_MANAGED_PYTHON=true \
-    UV_TORCH_BACKEND=cu130
+    UV_TORCH_BACKEND=cu132
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
     . "$HOME/.local/bin/env" && \
     uv python install && \
     mkdir vllm && cd vllm && \
     uv venv && \
     . .venv/bin/activate && \
-    uv pip install 'vllm[bench]==0.26.0' 'transformers<5.15.0' fastokens orjson 'datasets>=5.0.0'
+    uv pip install 'vllm[bench]==0.35.0' fastokens orjson 'datasets>=5.0.0'
 
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY --chmod=600 authorized_keys /root/.ssh/authorized_keys
